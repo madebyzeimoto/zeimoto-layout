@@ -1,0 +1,85 @@
+/* ==========================================================
+   Plugins :: zeimoto :: Layout :: Panel
+   ==========================================================
+
+   Styles only the additional separator option and row.
+
+   ========================================================== */
+
+:root {
+  --zeimoto-layout-surface: light-dark(var(--color-gray-150), var(--color-gray-800));
+}
+
+.k-layout-field .k-layout {
+  --zeimoto-layout-gap: var(--spacing-3);
+  /* box-shadow: none; */
+  background-color: light-dark(var(--color-white), var(--color-gray-850));
+  border-radius: var(--rounded);
+  outline: 1px solid var(--input-color-border);
+  padding: var(--zeimoto-layout-gap);
+  padding-inline-end: calc(var(--layout-toolbar-width) + var(--zeimoto-layout-gap));
+}
+
+.zeimoto-layout-separator-preview {
+  background: currentColor;
+  display: block;
+  height: 1px;
+  margin: auto;
+  width: 60%;
+}
+
+.zeimoto-layout-separator .k-layout-columns {
+  border-radius: var(--rounded);
+}
+
+.zeimoto-layout-separator .zeimoto-layout-separator-content {
+  align-items: center;
+  background: var(--zeimoto-layout-surface);
+  flex-direction: row;
+  gap: var(--zeimoto-layout-gap);
+  min-height: 6rem;
+  padding: var(--zeimoto-layout-gap);
+}
+
+.zeimoto-layout-separator-label {
+  color: light-dark(var(--color-gray-850), var(--color-white));
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.k-layout-field .k-layout-columns.k-grid {
+  background: transparent;
+  gap: calc(var(--zeimoto-panel-gap) + 2px);
+}
+
+.k-layout-field .k-layout + .k-layout {
+  margin-block-start: var(--spacing-3);
+}
+
+.k-layout-field .k-layout-column > .k-blocks,
+.k-layout-field .zeimoto-layout-separator-content {
+  border-radius: var(--rounded);
+}
+
+.k-layout-field .k-layout:not([data-selected="true"]) .k-layout-column > .k-blocks,
+.k-layout-field .k-layout:not([data-selected="true"]) .zeimoto-layout-separator-content {
+  outline: 1px solid var(--input-color-border);
+}
+
+.k-layout-field .k-layout[data-selected="true"] .k-layout-column > .k-blocks,
+.k-layout-field .k-layout[data-selected="true"] .zeimoto-layout-separator-content {
+  outline: var(--outline);
+}
+
+.k-layout-field .k-layout-toolbar {
+  border-start-end-radius: var(--rounded);
+  border-end-end-radius: var(--rounded);
+}
+
+.k-layout-toolbar {
+  outline: 1px solid var(--input-color-border);
+  border-inline-start: 0;
+  border-radius: var(--rounded);
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+}
