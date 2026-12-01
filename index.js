@@ -166,6 +166,10 @@ const Layouts = {
       })
       this.save()
     },
+    duplicateContent(index, row) {
+      const copy = row.attrs?.anchor ? { ...row, attrs: { ...row.attrs, anchor: "" } } : row
+      this.duplicate(index, copy)
+    },
     updateAttrs(index, attrs) {
       this.rows[index].attrs = this.isSeparator(this.rows[index])
         ? {
@@ -188,7 +192,7 @@ const Layouts = {
             :disabled="disabled" :endpoints="endpoints" :fieldset-groups="fieldsetGroups" :fieldsets="fieldsets"
             :is-selected="selected === row.id" :layouts="layouts" :settings="contentSettings"
             @append="select(index + 1)" @change="change(index, row)" @copy="copy($event, index)"
-            @duplicate="duplicate(index, row)" @paste="pasteboard(index + 1)" @prepend="select(index)"
+            @duplicate="duplicateContent(index, row)" @paste="pasteboard(index + 1)" @prepend="select(index)"
             @remove="remove(row)" @select="selected = row.id" @update-attrs="updateAttrs(index, $event)"
             @update-column="updateColumn({ layout: row, index, ...$event })" />
         </template>

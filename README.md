@@ -2,7 +2,8 @@
 
 `zeimoto/layout` extends Kirby's native layout field with non-content layout
 rows. Its first row type is `separator`, which exposes a size setting and no
-editable blocks. Row order determines the separator's position.
+editable blocks. Row order determines the separator's position. Copying and
+pasting a layout field preserves separator order and size.
 
 ## Blueprint usage
 
@@ -40,7 +41,8 @@ separator size in the separator row's settings drawer.
 
 The plugin owns the Panel field and row data. Public separator markup and
 styling remain with the host's frontend/MDS layer. Install the plugin before
-using `type: zeimoto-layout`.
+using `type: zeimoto-layout`. When a content row has an `anchor` setting, the
+Duplicate action clears it on the new row so the original keeps its link.
 
 ## Development
 

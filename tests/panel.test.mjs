@@ -9,6 +9,7 @@
 import assert from "node:assert/strict"
 import { readFileSync } from "node:fs"
 import test from "node:test"
+import { runInNewContext } from "node:vm"
 
 const source = readFileSync(new URL("../index.js", import.meta.url), "utf8")
 
@@ -20,4 +21,28 @@ test("registers the custom layout field", () => {
 test("creates blockless separator rows", () => {
   assert.match(source, /rowType: "separator"/)
   assert.match(source, /columns: \[\]/)
+})
+
+test("duplicating a content row clears only the copy's anchor", () => {
+  let layouts
+  runInNewContext(source, {
+    panel: { plugin: (_, extension) => (layouts = extension.components["k-zeimoto-layout"]) },
+  })
+  const row = { id: "row", attrs: { anchor: "overview", width: "wide" }, columns: [] }
+
+  let duplicatedIndex
+  let duplicatedRow
+  const context = {
+    duplicate(index, copy) {
+      duplicatedIndex = index
+      duplicatedRow = copy
+    },
+  }
+  layouts.methods.duplicateContent.call(context, 0, row)
+
+  assert.equal(duplicatedIndex, 0)
+  assert.equal(duplicatedRow.attrs.anchor, "")
+  assert.equal(duplicatedRow.attrs.width, "wide")
+  assert.equal(duplicatedRow.columns, row.columns)
+  assert.equal(row.attrs.anchor, "overview")
 })
