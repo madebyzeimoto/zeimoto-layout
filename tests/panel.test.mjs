@@ -66,3 +66,19 @@ test("lists anchors shared by more than one content row", () => {
 
   assert.deepEqual([...layouts.computed.duplicateAnchors.call(context)], ["overview"])
 })
+
+test("content settings hide row fields and keep field objects intact", () => {
+  let layouts
+  runInNewContext(source, {
+    panel: { plugin: (_, extension) => (layouts = extension.components["k-zeimoto-layout"]) },
+  })
+  const help = { html: "<p>Help</p>" }
+  const anchor = { type: "text", help }
+  const settings = layouts.computed.contentSettings.call({
+    settings: { tabs: { main: { fields: { rowtype: {}, separatorsize: {}, anchor } } } },
+  })
+
+  assert.deepEqual(Object.keys(settings.tabs.main.fields), ["anchor"])
+  assert.equal(settings.tabs.main.fields.anchor, anchor)
+  assert.equal(settings.tabs.main.fields.anchor.help, help)
+})

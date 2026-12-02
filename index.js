@@ -8,6 +8,7 @@
 
 const separatorChoice = ["separator"]
 const separatorSizes = ["smallest", "smaller", "small", "base", "large", "larger", "largest"]
+const rowFields = ["rowtype", "separatorsize"]
 
 const LayoutSelector = {
   extends: "k-layout-selector",
@@ -98,12 +99,20 @@ const Layouts = {
   computed: {
     contentSettings() {
       if (!this.settings) return null
-      const settings = JSON.parse(JSON.stringify(this.settings))
-      for (const tab of Object.values(settings.tabs ?? {})) {
-        delete tab.fields?.rowType
-        delete tab.fields?.separatorSize
-      }
-      return settings
+      // Copy without serializing: Kirby's trusted help HTML would become an
+      // escaped string. Kirby also lowercases field names.
+      const tabs = Object.fromEntries(
+        Object.entries(this.settings.tabs ?? {}).map(([name, tab]) => [
+          name,
+          {
+            ...tab,
+            fields: Object.fromEntries(
+              Object.entries(tab.fields ?? {}).filter(([field]) => !rowFields.includes(field.toLowerCase()))
+            ),
+          },
+        ])
+      )
+      return { ...this.settings, tabs }
     },
     duplicateAnchors() {
       const counts = {}
