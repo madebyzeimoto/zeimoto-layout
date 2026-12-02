@@ -52,6 +52,17 @@ Duplicate action clears it on the new row so the original keeps its link.
 Anchors must be unique within the field: a repeated anchor shows a notice
 below the rows and fails the field's validation.
 
+A host can reserve IDs that its own markup already uses, so no row anchor can
+duplicate them. Set `zeimoto.layout.reservedAnchors` (default `[]`) in the
+host config:
+
+```php
+"zeimoto.layout.reservedAnchors" => ["swup", "mds-faqs-title"],
+```
+
+A reserved anchor shows a notice below the rows and fails the field's
+validation, in the same way as a repeated one.
+
 ## Development
 
 Requires PHP 8.5 and Kirby 6. The plugin has no separate asset build; its root

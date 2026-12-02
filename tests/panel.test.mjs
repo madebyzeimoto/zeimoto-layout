@@ -122,3 +122,21 @@ test("separator rows are written with lowercase attrs, including legacy rows", (
   layouts.methods.updateAttrs.call(context, 1, { separatorsize: "small", separatorSize: "large" })
   assert.deepEqual({ ...context.rows[1].attrs }, { rowtype: "separator", separatorsize: "small" })
 })
+
+test("lists reserved anchors used by content rows", () => {
+  let layouts
+  runInNewContext(source, {
+    panel: { plugin: (_, extension) => (layouts = extension.components["k-zeimoto-layout"]) },
+  })
+  const context = {
+    isSeparator: layouts.methods.isSeparator,
+    reservedAnchors: ["swup", "mds-faqs-title", "mds-consent-config"],
+    rows: [
+      { attrs: { anchor: " swup " } },
+      { attrs: { anchor: "overview" } },
+      { attrs: { rowtype: "separator", anchor: "mds-faqs-title" } },
+    ],
+  }
+
+  assert.deepEqual([...layouts.computed.reservedAnchorsInUse.call(context)], ["swup"])
+})

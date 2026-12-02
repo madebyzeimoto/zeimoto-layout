@@ -40,7 +40,8 @@
   padding: var(--zeimoto-layout-gap);
 }
 
-.zeimoto-layout-duplicate-anchor {
+.zeimoto-layout-duplicate-anchor,
+.zeimoto-layout-reserved-anchor {
   margin-block-start: var(--spacing-3);
 }
 

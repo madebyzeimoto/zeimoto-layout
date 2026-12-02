@@ -14,6 +14,7 @@ return [
     "zeimoto-layout" => [
       "validation" => [
         "anchor" => 'The anchor "{anchor}" is used by more than one row.',
+        "reserved-anchor" => 'The anchor "{anchor}" is reserved by the site. Choose another.',
       ],
     ],
   ],

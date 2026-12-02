@@ -47,7 +47,7 @@ abstract class PluginTestCase extends TestCase
     $remove($this->directory);
   }
 
-  protected function app(): App
+  protected function app(array $options = []): App
   {
     $app = new App([
       "roots" => [
@@ -63,7 +63,7 @@ abstract class PluginTestCase extends TestCase
       ],
       "urls" => ["index" => "http://localhost"],
       "request" => ["url" => "http://localhost"],
-      "options" => ["languages" => true, "cache" => false],
+      "options" => ["languages" => true, "cache" => false, ...$options],
       "languages" => [["code" => "en", "default" => true, "url" => "http://localhost", "locale" => "en_US"]],
       "site" => ["url" => "http://localhost", "content" => ["title" => "Test site"], "children" => []],
     ]);

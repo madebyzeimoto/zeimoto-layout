@@ -19,6 +19,9 @@ load([
 ], __DIR__);
 
 Kirby::plugin("zeimoto/layout", [
+  "options" => [
+    "reservedAnchors" => [],
+  ],
   "blueprints" => [
     "fields/zeimoto-layout/anchor" => __DIR__ . "/blueprints/fields/anchor.yml",
     "fields/zeimoto-layout/bleed" => __DIR__ . "/blueprints/fields/bleed.yml",

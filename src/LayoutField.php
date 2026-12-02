@@ -31,8 +31,19 @@ final class LayoutField extends NativeLayoutField
   {
     return [
       ...parent::props(),
+      "reservedAnchors" => $this->reservedAnchors(),
       "separatorSizes" => self::SEPARATOR_SIZES,
     ];
+  }
+
+  public function reservedAnchors(): array
+  {
+    $anchors = array_map(
+      fn(mixed $anchor): string => trim((string) $anchor),
+      (array) $this->kirby()->option("zeimoto.layout.reservedAnchors", []),
+    );
+
+    return array_values(array_unique(array_filter($anchors, fn(string $anchor): bool => $anchor !== "")));
   }
 
   public function settings(): Fieldset|null
@@ -105,6 +116,7 @@ final class LayoutField extends NativeLayoutField
       ...parent::validations(),
       "anchors" => function (array $value): bool {
         $anchors = [];
+        $reserved = $this->reservedAnchors();
 
         foreach ($value as $layout) {
           $attrs = $layout["attrs"] ?? [];
@@ -117,6 +129,13 @@ final class LayoutField extends NativeLayoutField
 
           if ($anchor === "") {
             continue;
+          }
+
+          if (in_array($anchor, $reserved, true)) {
+            throw new InvalidArgumentException(
+              key: "zeimoto-layout.validation.reserved-anchor",
+              data: ["anchor" => $anchor],
+            );
           }
 
           if (isset($anchors[$anchor])) {

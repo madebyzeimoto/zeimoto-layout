@@ -139,4 +139,34 @@ final class ContractTest extends PluginTestCase
       $separator,
     ]));
   }
+
+  public function testReservedAnchorsFailValidation(): void
+  {
+    $this->app(["zeimoto.layout.reservedAnchors" => [" swup ", "swup", "", "mds-faqs-title"]]);
+    $field = fn(array $rows = []): ZeimotoLayoutField => new ZeimotoLayoutField(name: "sections", layouts: ["1/1"], settings: [
+      "fields" => ["anchor" => ["type" => "text"]],
+    ])->fill($rows);
+    $row = fn(string $id, string $anchor): array => [
+      "id" => $id,
+      "attrs" => ["anchor" => $anchor],
+      "columns" => [["id" => $id . "-column", "width" => "1/1", "blocks" => []]],
+    ];
+
+    self::assertSame(["swup", "mds-faqs-title"], $field()->props()["reservedAnchors"]);
+    self::assertSame(
+      ["anchors" => 'The anchor "swup" is reserved by the site. Choose another.'],
+      $field([$row("first", "swup")])->errors(),
+    );
+    self::assertSame([], $field([
+      $row("first", "overview"),
+      ["id" => "separator", "attrs" => ["rowtype" => "separator", "anchor" => "swup"], "columns" => []],
+    ])->errors());
+  }
+
+  public function testReservedAnchorsDefaultToNone(): void
+  {
+    $this->app();
+
+    self::assertSame([], new ZeimotoLayoutField(name: "sections")->props()["reservedAnchors"]);
+  }
 }

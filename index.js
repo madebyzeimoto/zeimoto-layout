@@ -89,11 +89,14 @@ const Separator = {
   `,
 }
 
-const separatorSizesProp = { separatorSizes: { type: Array, default: () => [] } }
+const fieldProps = {
+  reservedAnchors: { type: Array, default: () => [] },
+  separatorSizes: { type: Array, default: () => [] },
+}
 
 const Layouts = {
   extends: "k-layouts",
-  props: separatorSizesProp,
+  props: fieldProps,
   mounted() {
     document.addEventListener("pointerdown", this.deselectOutside, true)
   },
@@ -125,6 +128,10 @@ const Layouts = {
         if (anchor) counts[anchor] = (counts[anchor] ?? 0) + 1
       }
       return Object.keys(counts).filter((anchor) => counts[anchor] > 1)
+    },
+    reservedAnchorsInUse() {
+      const anchors = this.rows.map((row) => (this.isSeparator(row) ? "" : String(row.attrs?.anchor ?? "").trim()))
+      return this.reservedAnchors.filter((anchor) => anchors.includes(anchor))
     },
     separatorSettings() {
       return {
@@ -231,13 +238,15 @@ const Layouts = {
       </k-empty>
       <k-box v-for="anchor in duplicateAnchors" :key="anchor" class="zeimoto-layout-duplicate-anchor" icon="alert"
         theme="negative" :text="$t('error.zeimoto-layout.validation.anchor', { anchor })" />
+      <k-box v-for="anchor in reservedAnchorsInUse" :key="'reserved-' + anchor" class="zeimoto-layout-reserved-anchor"
+        icon="alert" theme="negative" :text="$t('error.zeimoto-layout.validation.reserved-anchor', { anchor })" />
     </div>
   `,
 }
 
 const Field = {
   extends: "k-layout-field",
-  props: separatorSizesProp,
+  props: fieldProps,
   template: `
     <k-field v-bind="$props" :class="['k-layout-field', $attrs.class]" :style="$attrs.style" :input="false">
       <k-validator :count="value.length" :max="max" :min="min" :required="required">
