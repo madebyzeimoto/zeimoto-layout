@@ -75,4 +75,5 @@ node --test site/plugins/zeimoto-layout/tests/panel.test.mjs
 ```
 
 Panel text lives in `languages/blueprints/en.php`. The contract tests fail when
-blueprint text is a literal string or names a key that does not resolve.
+blueprint text is a literal string or names a key that does not resolve, or when
+a toggle's text uses a Kirby core key instead of a plugin key.
