@@ -73,3 +73,6 @@ node tools/check-style.mjs --plugin site/plugins/zeimoto-layout
 ZEIMOTO_TEST_AUTOLOAD="$PWD/vendor/autoload.php" php vendor/bin/phpunit -c site/plugins/zeimoto-layout/phpunit.xml
 node --test site/plugins/zeimoto-layout/tests/panel.test.mjs
 ```
+
+Panel text lives in `languages/blueprints/en.php`. The contract tests fail when
+blueprint text is a literal string or names a key that does not resolve.

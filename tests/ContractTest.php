@@ -14,6 +14,7 @@ namespace Zeimoto\Layout\Tests;
 use Kirby\Data\Yaml;
 use Kirby\Form\Field;
 use Kirby\Form\Field\LayoutField;
+use Kirby\Toolkit\I18n;
 use Zeimoto\Layout\LayoutField as ZeimotoLayoutField;
 
 final class ContractTest extends PluginTestCase
@@ -168,5 +169,49 @@ final class ContractTest extends PluginTestCase
     $this->app();
 
     self::assertSame([], new ZeimotoLayoutField(name: "sections")->props()["reservedAnchors"]);
+  }
+
+  public function testBlueprintTextUsesTranslationKeys(): void
+  {
+    $this->app();
+    $properties = ["label", "title", "name", "help", "placeholder", "empty", "text"];
+    // Children of these keys are names chosen by the blueprint, not properties.
+    $names = ["fields", "tabs", "columns", "sections", "fieldsets", "options"];
+    $problems = [];
+    $check = function (string $file, string $key, mixed $value) use (&$check, &$problems): void {
+      // A toggle's text is a list of two values, each translated separately.
+      if ($key === "text" && is_array($value) && array_is_list($value)) {
+        foreach ($value as $item) {
+          $check($file, $key, $item);
+        }
+        return;
+      }
+      $text = is_array($value) && array_keys($value) === ["*"] ? $value["*"] : $value;
+      if (!is_string($text) || I18n::translate($text, null, "en") === null) {
+        $problems[] = $file . ": " . $key . " " . json_encode($value);
+      }
+    };
+    $walk = function (array $data, string $file, bool $named = false) use (&$walk, $check, $properties, $names): void {
+      foreach ($data as $key => $value) {
+        if (!$named && in_array($key, $properties, true) && $value !== false) {
+          $check($file, $key, $value);
+          continue;
+        }
+        if (is_array($value)) {
+          $walk($value, $file, !$named && in_array($key, $names, true));
+        }
+      }
+    };
+    $root = dirname(__DIR__) . "/blueprints";
+    $files = 0;
+    foreach (new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator($root, \FilesystemIterator::SKIP_DOTS)) as $file) {
+      if ($file->getExtension() === "yml") {
+        $walk(Yaml::read($file->getPathname()), substr($file->getPathname(), strlen($root) + 1));
+        $files++;
+      }
+    }
+
+    self::assertGreaterThan(0, $files);
+    self::assertSame([], $problems);
   }
 }
