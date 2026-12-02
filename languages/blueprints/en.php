@@ -10,6 +10,13 @@
 declare(strict_types=1);
 
 return [
+  "error" => [
+    "zeimoto-layout" => [
+      "validation" => [
+        "anchor" => 'The anchor "{anchor}" is used by more than one layout.',
+      ],
+    ],
+  ],
   "zeimoto-layout" => [
     "separator" => "Separator",
     "size" => "Size",

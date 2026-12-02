@@ -43,6 +43,8 @@ The plugin owns the Panel field and row data. Public separator markup and
 styling remain with the host's frontend/MDS layer. Install the plugin before
 using `type: zeimoto-layout`. When a content row has an `anchor` setting, the
 Duplicate action clears it on the new row so the original keeps its link.
+Anchors must be unique within the field: a repeated anchor shows a notice
+below the rows and fails the field's validation.
 
 ## Development
 

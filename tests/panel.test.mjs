@@ -2,7 +2,7 @@
 // Tests :: Layout Panel
 // ==========================================================
 //
-// Checks the public Panel registration and separator row contract.
+// Checks the public Panel registration, separator row and anchor contracts.
 //
 // ==========================================================
 
@@ -45,4 +45,24 @@ test("duplicating a content row clears only the copy's anchor", () => {
   assert.equal(duplicatedRow.attrs.width, "wide")
   assert.equal(duplicatedRow.columns, row.columns)
   assert.equal(row.attrs.anchor, "overview")
+})
+
+test("lists anchors shared by more than one content row", () => {
+  let layouts
+  runInNewContext(source, {
+    panel: { plugin: (_, extension) => (layouts = extension.components["k-zeimoto-layout"]) },
+  })
+  const context = {
+    isSeparator: layouts.methods.isSeparator,
+    rows: [
+      { attrs: { anchor: "overview" } },
+      { attrs: { anchor: " overview " } },
+      { attrs: { anchor: "details" } },
+      { attrs: { anchor: "" } },
+      { attrs: {} },
+      { attrs: { rowType: "separator", anchor: "details" } },
+    ],
+  }
+
+  assert.deepEqual([...layouts.computed.duplicateAnchors.call(context)], ["overview"])
 })

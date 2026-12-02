@@ -3,7 +3,8 @@
 // Tests :: Layout Contracts
 // ==========================================================
 //
-// Verifies the public field registration and native inheritance contract.
+// Verifies the public field registration, native inheritance, paste
+// and anchor validation contracts.
 //
 
 declare(strict_types=1);
@@ -46,5 +47,31 @@ final class ContractTest extends PluginTestCase
     self::assertSame([], $rows[1]["columns"]);
     self::assertNotSame("separator", $rows[1]["id"]);
     self::assertSame("1/1", $rows[2]["columns"][0]["width"]);
+  }
+
+  public function testRepeatedAnchorsFailValidation(): void
+  {
+    $this->app();
+    $row = fn(string $id, array $attrs): array => [
+      "id" => $id,
+      "attrs" => $attrs,
+      "columns" => [["id" => $id . "-column", "width" => "1/1", "blocks" => []]],
+    ];
+    $separator = ["id" => "separator", "attrs" => ["rowtype" => "separator", "anchor" => "overview"], "columns" => []];
+    $errors = fn(array $rows): array => new ZeimotoLayoutField(name: "sections", props: ["layouts" => ["1/1"]])
+      ->fill($rows)
+      ->errors();
+
+    self::assertSame(
+      ["anchors" => 'The anchor "overview" is used by more than one layout.'],
+      $errors([$row("first", ["anchor" => "overview"]), $row("second", ["anchor" => " overview "])]),
+    );
+    self::assertSame([], $errors([
+      $row("first", ["anchor" => "overview"]),
+      $row("second", ["anchor" => "details"]),
+      $row("third", ["anchor" => ""]),
+      $row("fourth", []),
+      $separator,
+    ]));
   }
 }

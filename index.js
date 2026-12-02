@@ -105,6 +105,14 @@ const Layouts = {
       }
       return settings
     },
+    duplicateAnchors() {
+      const counts = {}
+      for (const row of this.rows) {
+        const anchor = this.isSeparator(row) ? "" : String(row.attrs?.anchor ?? "").trim()
+        if (anchor) counts[anchor] = (counts[anchor] ?? 0) + 1
+      }
+      return Object.keys(counts).filter((anchor) => counts[anchor] > 1)
+    },
     separatorSettings() {
       return {
         tabs: {
@@ -203,6 +211,8 @@ const Layouts = {
       <k-empty v-else class="k-layout-empty" icon="dashboard" @click="disabled ? undefined : select(0)">
         {{ empty ?? $t('field.layout.empty') }}
       </k-empty>
+      <k-box v-for="anchor in duplicateAnchors" :key="anchor" class="zeimoto-layout-duplicate-anchor" icon="alert"
+        theme="negative" :text="$t('error.zeimoto-layout.validation.anchor', { anchor })" />
     </div>
   `,
 }

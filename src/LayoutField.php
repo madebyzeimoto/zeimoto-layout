@@ -11,6 +11,7 @@ declare(strict_types=1);
 
 namespace Zeimoto\Layout;
 
+use Kirby\Exception\InvalidArgumentException;
 use Kirby\Form\Field\LayoutField as NativeLayoutField;
 use Kirby\Toolkit\Str;
 
@@ -45,5 +46,40 @@ final class LayoutField extends NativeLayoutField
     }
 
     return $rows;
+  }
+
+  public function validations(): array
+  {
+    return [
+      ...parent::validations(),
+      "anchors" => function (array $value): bool {
+        $anchors = [];
+
+        foreach ($value as $layout) {
+          $attrs = $layout["attrs"] ?? [];
+
+          if (($attrs["rowtype"] ?? $attrs["rowType"] ?? null) === "separator") {
+            continue;
+          }
+
+          $anchor = trim((string) ($attrs["anchor"] ?? ""));
+
+          if ($anchor === "") {
+            continue;
+          }
+
+          if (isset($anchors[$anchor])) {
+            throw new InvalidArgumentException(
+              key: "zeimoto-layout.validation.anchor",
+              data: ["anchor" => $anchor],
+            );
+          }
+
+          $anchors[$anchor] = true;
+        }
+
+        return true;
+      },
+    ];
   }
 }

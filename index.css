@@ -41,6 +41,10 @@
   padding: var(--zeimoto-layout-gap);
 }
 
+.zeimoto-layout-duplicate-anchor {
+  margin-block-start: var(--spacing-3);
+}
+
 .zeimoto-layout-separator-label {
   color: light-dark(var(--color-gray-850), var(--color-white));
   font-size: 16px;
