@@ -35,9 +35,13 @@ settings:
       extends: fields/zeimoto-layout/anchor
 ```
 
-The row fields `rowType` and `separatorSize` are added to every settings
-blueprint as hidden fields, so blueprints never declare them. The separator
-row's settings drawer presents the separator size.
+The row fields `rowtype` and `separatorsize` are added to every settings
+blueprint as hidden fields, so blueprints never declare them. They are stored
+in lowercase, as Kirby stores every settings key: a separator row saves
+`rowtype: separator` and `separatorsize: <size>`, and content rows save
+`rowtype: content`. Rows created by v0.3.1 and earlier may carry the camel-case
+spelling; the plugin still reads it. The separator row's settings drawer
+presents the separator size.
 
 ## Integration
 

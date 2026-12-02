@@ -19,7 +19,7 @@ test("registers the custom layout field", () => {
 })
 
 test("creates blockless separator rows", () => {
-  assert.match(source, /rowType: "separator"/)
+  assert.match(source, /rowtype: "separator", separatorsize: "base"/)
   assert.match(source, /columns: \[\]/)
 })
 
@@ -60,6 +60,7 @@ test("lists anchors shared by more than one content row", () => {
       { attrs: { anchor: "details" } },
       { attrs: { anchor: "" } },
       { attrs: {} },
+      { attrs: { rowtype: "separator", anchor: "details" } },
       { attrs: { rowType: "separator", anchor: "details" } },
     ],
   }
@@ -94,7 +95,30 @@ test("separator settings offer the sizes supplied by the field", () => {
   })
 
   assert.deepEqual(
-    settings.tabs.separator.fields.separatorSize.options.map((option) => option.value),
+    settings.tabs.separator.fields.separatorsize.options.map((option) => option.value),
     ["small", "large"]
   )
+})
+
+test("separator rows are written with lowercase attrs, including legacy rows", () => {
+  let layouts
+  runInNewContext(source, {
+    panel: { plugin: (_, extension) => (layouts = extension.components["k-zeimoto-layout"]) },
+  })
+  const context = {
+    $helper: { uuid: () => "new" },
+    isSeparator: layouts.methods.isSeparator,
+    nextIndex: 0,
+    rows: [{ id: "legacy", attrs: { rowType: "separator", separatorSize: "large" }, columns: [] }],
+    save() {},
+  }
+
+  layouts.methods.addSeparator.call(context)
+  assert.deepEqual({ ...context.rows[0].attrs }, { rowtype: "separator", separatorsize: "base" })
+
+  layouts.methods.updateAttrs.call(context, 1, {})
+  assert.deepEqual({ ...context.rows[1].attrs }, { rowtype: "separator", separatorsize: "large" })
+
+  layouts.methods.updateAttrs.call(context, 1, { separatorsize: "small", separatorSize: "large" })
+  assert.deepEqual({ ...context.rows[1].attrs }, { rowtype: "separator", separatorsize: "small" })
 })

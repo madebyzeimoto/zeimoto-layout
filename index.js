@@ -7,6 +7,8 @@
 // ==========================================================
 
 const separatorChoice = ["separator"]
+// Row attrs use the lowercase keys Kirby stores. Camel-case reads remain
+// for rows created by v0.3.1 and earlier.
 const rowFields = ["rowtype", "separatorsize"]
 
 const LayoutSelector = {
@@ -63,7 +65,7 @@ const Separator = {
           title: this.$t("settings"),
           value: {
             ...this.attrs,
-            separatorSize: this.attrs?.separatorSize ?? this.attrs?.separatorsize ?? "base",
+            separatorsize: this.attrs?.separatorsize ?? this.attrs?.separatorSize ?? "base",
           },
         },
         on: { input: (attrs) => this.$emit("updateAttrs", attrs) },
@@ -74,7 +76,7 @@ const Separator = {
     <section class="k-layout zeimoto-layout-separator" :data-disabled="disabled" :data-selected="isSelected" tabindex="0" @click="$emit('select')">
       <k-grid class="k-layout-columns">
         <k-column class="k-layout-column zeimoto-layout-separator-content" width="1/1">
-          <span class="zeimoto-layout-separator-label"><strong>{{ $t('zeimoto-layout.separator') }}:</strong> {{ $t('zeimoto-layout.sizes.' + (attrs?.separatorSize ?? attrs?.separatorsize ?? 'base')) }}</span>
+          <span class="zeimoto-layout-separator-label"><strong>{{ $t('zeimoto-layout.separator') }}:</strong> {{ $t('zeimoto-layout.sizes.' + (attrs?.separatorsize ?? attrs?.separatorSize ?? 'base')) }}</span>
         </k-column>
       </k-grid>
       <nav v-if="!disabled" class="k-layout-toolbar">
@@ -130,7 +132,7 @@ const Layouts = {
           separator: {
             label: this.$t("zeimoto-layout.separator"),
             fields: {
-              separatorSize: {
+              separatorsize: {
                 label: this.$t("zeimoto-layout.size"),
                 options: this.separatorSizes.map((size) => ({
                   text: this.$t("zeimoto-layout.sizes." + size),
@@ -161,7 +163,7 @@ const Layouts = {
       }
     },
     isSeparator(row) {
-      return (row.attrs?.rowType ?? row.attrs?.rowtype) === "separator"
+      return (row.attrs?.rowtype ?? row.attrs?.rowType) === "separator"
     },
     select(index) {
       this.nextIndex = index
@@ -179,7 +181,7 @@ const Layouts = {
     },
     addSeparator() {
       this.rows.splice(this.nextIndex, 0, {
-        attrs: { rowType: "separator", separatorSize: "base" },
+        attrs: { rowtype: "separator", separatorsize: "base" },
         columns: [],
         id: this.$helper.uuid(),
       })
@@ -192,8 +194,13 @@ const Layouts = {
     updateAttrs(index, attrs) {
       this.rows[index].attrs = this.isSeparator(this.rows[index])
         ? {
-            rowType: "separator",
-            separatorSize: attrs.separatorSize ?? attrs.separatorsize ?? this.rows[index].attrs.separatorSize ?? "base",
+            rowtype: "separator",
+            separatorsize:
+              attrs.separatorsize ??
+              attrs.separatorSize ??
+              this.rows[index].attrs.separatorsize ??
+              this.rows[index].attrs.separatorSize ??
+              "base",
           }
         : attrs
       this.save()
