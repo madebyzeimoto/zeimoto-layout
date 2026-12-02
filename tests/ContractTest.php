@@ -30,7 +30,7 @@ final class ContractTest extends PluginTestCase
     self::assertTrue(is_a(Field::resolve("zeimoto-layout"), LayoutField::class, true));
   }
 
-  public function testDefaultsProvideLayoutsAndSectionSettings(): void
+  public function testDefaultsProvideLayoutsAndRowSettings(): void
   {
     $this->app();
     $field = new ZeimotoLayoutField(name: "sections");
@@ -128,7 +128,7 @@ final class ContractTest extends PluginTestCase
       ->errors();
 
     self::assertSame(
-      ["anchors" => 'The anchor "overview" is used by more than one layout.'],
+      ["anchors" => 'The anchor "overview" is used by more than one row.'],
       $errors([$row("first", ["anchor" => "overview"]), $row("second", ["anchor" => " overview "])]),
     );
     self::assertSame([], $errors([

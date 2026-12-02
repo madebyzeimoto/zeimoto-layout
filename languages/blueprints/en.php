@@ -13,14 +13,14 @@ return [
   "error" => [
     "zeimoto-layout" => [
       "validation" => [
-        "anchor" => 'The anchor "{anchor}" is used by more than one layout.',
+        "anchor" => 'The anchor "{anchor}" is used by more than one row.',
       ],
     ],
   ],
   "zeimoto-layout" => [
     "fields" => [
       "anchor" => "Anchor",
-      "anchor-help" => "A lowercase ID used for linking directly to this section.",
+      "anchor-help" => "A lowercase ID used for linking directly to this row.",
       "bleed" => "Bleed",
       "width" => [
         "label" => "Width",
