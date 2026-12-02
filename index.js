@@ -7,7 +7,6 @@
 // ==========================================================
 
 const separatorChoice = ["separator"]
-const separatorSizes = ["smallest", "smaller", "small", "base", "large", "larger", "largest"]
 const rowFields = ["rowtype", "separatorsize"]
 
 const LayoutSelector = {
@@ -88,8 +87,11 @@ const Separator = {
   `,
 }
 
+const separatorSizesProp = { separatorSizes: { type: Array, default: () => [] } }
+
 const Layouts = {
   extends: "k-layouts",
+  props: separatorSizesProp,
   mounted() {
     document.addEventListener("pointerdown", this.deselectOutside, true)
   },
@@ -130,7 +132,7 @@ const Layouts = {
             fields: {
               separatorSize: {
                 label: this.$t("zeimoto-layout.size"),
-                options: separatorSizes.map((size) => ({
+                options: this.separatorSizes.map((size) => ({
                   text: this.$t("zeimoto-layout.sizes." + size),
                   value: size,
                 })),
@@ -228,6 +230,7 @@ const Layouts = {
 
 const Field = {
   extends: "k-layout-field",
+  props: separatorSizesProp,
   template: `
     <k-field v-bind="$props" :class="['k-layout-field', $attrs.class]" :style="$attrs.style" :input="false">
       <k-validator :count="value.length" :max="max" :min="min" :required="required">

@@ -3,8 +3,8 @@
 // Tests :: Layout Contracts
 // ==========================================================
 //
-// Verifies the public field registration, native inheritance, paste
-// and anchor validation contracts.
+// Verifies the public field registration, native inheritance, defaults,
+// row settings, paste and anchor validation contracts.
 //
 
 declare(strict_types=1);
@@ -27,6 +27,49 @@ final class ContractTest extends PluginTestCase
   {
     $this->app();
     self::assertTrue(is_a(Field::resolve("zeimoto-layout"), LayoutField::class, true));
+  }
+
+  public function testDefaultsProvideLayoutsAndSectionSettings(): void
+  {
+    $this->app();
+    $field = new ZeimotoLayoutField(name: "sections");
+    $fields = $field->settings()->fields();
+
+    self::assertSame([["1/1"], ["1/2", "1/2"], ["1/3", "1/3", "1/3"]], $field->layouts());
+    self::assertSame(["width", "bleed", "anchor", "rowtype", "separatorsize"], array_keys($fields));
+    self::assertSame("select", $fields["width"]["type"]);
+    self::assertSame(["*" => "zeimoto-layout.fields.width"], $fields["width"]["label"]);
+    self::assertSame("toggle", $fields["bleed"]["type"]);
+    self::assertSame("^[a-z][a-z0-9-]*$", $fields["anchor"]["pattern"]);
+    self::assertSame(["smallest", "smaller", "small", "base", "large", "larger", "largest"], $field->props()["separatorSizes"]);
+  }
+
+  public function testRowFieldsReplaceHostFieldsAndJoinTheFirstTab(): void
+  {
+    $this->app();
+    $fields = new ZeimotoLayoutField(name: "sections", settings: [
+      "fields" => ["rowType" => ["type" => "text"], "separatorSize" => ["type" => "select"], "theme" => ["type" => "text"]],
+    ])->settings()->fields();
+    $tabs = new ZeimotoLayoutField(name: "sections", settings: [
+      "tabs" => ["main" => ["fields" => ["theme" => ["type" => "text"]]], "more" => ["fields" => ["note" => ["type" => "text"]]]],
+    ])->settings()->tabs();
+
+    self::assertSame(["theme", "rowtype", "separatorsize"], array_keys($fields));
+    self::assertSame("hidden", $fields["rowtype"]["type"]);
+    self::assertSame("hidden", $fields["separatorsize"]["type"]);
+    self::assertSame(["theme", "rowtype", "separatorsize"], array_keys($tabs["main"]["fields"]));
+    self::assertSame(["note"], array_keys($tabs["more"]["fields"]));
+  }
+
+  public function testSeparatorAttrsAreStoredWithoutHostSettings(): void
+  {
+    $this->app();
+    $stored = json_decode(new ZeimotoLayoutField(name: "sections")->fill([
+      ["id" => "separator", "attrs" => ["rowtype" => "separator", "separatorsize" => "large"], "columns" => []],
+    ])->toStoredValue(), true);
+
+    self::assertSame("separator", $stored[0]["attrs"]["rowtype"]);
+    self::assertSame("large", $stored[0]["attrs"]["separatorsize"]);
   }
 
   public function testMixedPasteKeepsSeparatorsAndFiltersUnsupportedLayouts(): void
@@ -58,7 +101,9 @@ final class ContractTest extends PluginTestCase
       "columns" => [["id" => $id . "-column", "width" => "1/1", "blocks" => []]],
     ];
     $separator = ["id" => "separator", "attrs" => ["rowtype" => "separator", "anchor" => "overview"], "columns" => []];
-    $errors = fn(array $rows): array => new ZeimotoLayoutField(name: "sections", props: ["layouts" => ["1/1"]])
+    $errors = fn(array $rows): array => new ZeimotoLayoutField(name: "sections", layouts: ["1/1"], settings: [
+      "fields" => ["anchor" => ["type" => "text"]],
+    ])
       ->fill($rows)
       ->errors();
 

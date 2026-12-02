@@ -82,3 +82,19 @@ test("content settings hide row fields and keep field objects intact", () => {
   assert.equal(settings.tabs.main.fields.anchor, anchor)
   assert.equal(settings.tabs.main.fields.anchor.help, help)
 })
+
+test("separator settings offer the sizes supplied by the field", () => {
+  let layouts
+  runInNewContext(source, {
+    panel: { plugin: (_, extension) => (layouts = extension.components["k-zeimoto-layout"]) },
+  })
+  const settings = layouts.computed.separatorSettings.call({
+    $t: (key) => key,
+    separatorSizes: ["small", "large"],
+  })
+
+  assert.deepEqual(
+    settings.tabs.separator.fields.separatorSize.options.map((option) => option.value),
+    ["small", "large"]
+  )
+})

@@ -1,0 +1,10 @@
+# ==========================================================
+# Plugins :: zeimoto :: Layout :: Blueprints :: Fields :: Anchor
+# ==========================================================
+
+type: text
+label:
+  "*": zeimoto-layout.fields.anchor
+help:
+  "*": zeimoto-layout.fields.anchor-help
+pattern: "^[a-z][a-z0-9-]*$"

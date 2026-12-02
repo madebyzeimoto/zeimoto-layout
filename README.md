@@ -9,33 +9,35 @@ pasting a layout field preserves separator order and size.
 
 ```yaml
 type: zeimoto-layout
-layouts:
-  - "1/1"
-  - "1/2, 1/2"
 fieldsets:
   - lead
   - quote
-settings:
-  fields:
-    rowType:
-      type: hidden
-      default: content
-    separatorSize:
-      type: select
-      options:
-        smallest: Smallest
-        smaller: Smaller
-        small: Small
-        base: Base
-        large: Large
-        larger: Larger
-        largest: Largest
-      default: base
 ```
 
-The host may keep `rowType` and `separatorSize` in the settings blueprint;
-the Panel hides them from ordinary content-layout settings and presents the
-separator size in the separator row's settings drawer.
+The field ships with defaults for everything else:
+
+- `layouts`: `1/1`, `1/2, 1/2` and `1/3, 1/3, 1/3`.
+- `settings`: the `fields/zeimoto-layout/settings` blueprint, which offers
+  `width`, `bleed` and `anchor` from the plugin's `fields/zeimoto-layout/*`
+  field blueprints.
+
+A blueprint may set its own `layouts` or `settings`; either replaces the
+default rather than adding to it. To change the default settings for the
+whole project, add `site/blueprints/fields/zeimoto-layout/settings.yml`.
+Custom settings can still reuse the plugin's fields:
+
+```yaml
+settings:
+  fields:
+    width:
+      extends: fields/zeimoto-layout/width
+    anchor:
+      extends: fields/zeimoto-layout/anchor
+```
+
+The row fields `rowType` and `separatorSize` are added to every settings
+blueprint as hidden fields, so blueprints never declare them. The separator
+row's settings drawer presents the separator size.
 
 ## Integration
 

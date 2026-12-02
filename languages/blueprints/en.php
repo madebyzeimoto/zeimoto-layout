@@ -18,6 +18,12 @@ return [
     ],
   ],
   "zeimoto-layout" => [
+    "fields" => [
+      "anchor" => "Anchor",
+      "anchor-help" => "A lowercase ID used for linking directly to this section.",
+      "bleed" => "Bleed",
+      "width" => "Width",
+    ],
     "separator" => "Separator",
     "size" => "Size",
     "sizes" => [
