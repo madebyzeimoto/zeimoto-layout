@@ -31,7 +31,7 @@ const LayoutSelector = {
           :aria-current="value?.[0] === 'separator'" :aria-label="$t('zeimoto-layout.separator')"
           :value="separatorChoice" @click="$emit('input', separatorChoice)">
           <k-grid aria-hidden="">
-            <k-column width="1/1"><span class="zeimoto-layout-separator-preview" /></k-column>
+            <k-column class="zeimoto-layout-separator-preview" width="1/1">{{ $t("zeimoto-layout.separator") }}</k-column>
           </k-grid>
         </button>
       </k-navigate>

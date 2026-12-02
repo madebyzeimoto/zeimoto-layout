@@ -20,12 +20,11 @@
   padding-inline-end: calc(var(--layout-toolbar-width) + var(--zeimoto-layout-gap));
 }
 
-.zeimoto-layout-separator-preview {
-  background: currentColor;
-  display: block;
-  height: 1px;
-  margin: auto;
-  width: 60%;
+.k-layout-selector-option .zeimoto-layout-separator-preview {
+  align-items: center;
+  display: flex;
+  font-size: var(--text-sm);
+  justify-content: center;
 }
 
 .zeimoto-layout-separator .k-layout-columns {
