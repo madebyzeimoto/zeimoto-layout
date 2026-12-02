@@ -4,13 +4,14 @@
 // ==========================================================
 //
 // Verifies the public field registration, native inheritance, defaults,
-// row settings, paste and anchor validation contracts.
+// row settings, translations, paste and anchor validation contracts.
 //
 
 declare(strict_types=1);
 
 namespace Zeimoto\Layout\Tests;
 
+use Kirby\Data\Yaml;
 use Kirby\Form\Field;
 use Kirby\Form\Field\LayoutField;
 use Zeimoto\Layout\LayoutField as ZeimotoLayoutField;
@@ -38,10 +39,29 @@ final class ContractTest extends PluginTestCase
     self::assertSame([["1/1"], ["1/2", "1/2"], ["1/3", "1/3", "1/3"]], $field->layouts());
     self::assertSame(["width", "bleed", "anchor", "rowtype", "separatorsize"], array_keys($fields));
     self::assertSame("select", $fields["width"]["type"]);
-    self::assertSame(["*" => "zeimoto-layout.fields.width"], $fields["width"]["label"]);
+    self::assertSame(["*" => "zeimoto-layout.fields.width.label"], $fields["width"]["label"]);
     self::assertSame("toggle", $fields["bleed"]["type"]);
     self::assertSame("^[a-z][a-z0-9-]*$", $fields["anchor"]["pattern"]);
     self::assertSame(["smallest", "smaller", "small", "base", "large", "larger", "largest"], $field->props()["separatorSizes"]);
+  }
+
+  public function testBlueprintTranslationKeysExist(): void
+  {
+    $translations = (require dirname(__DIR__) . "/languages/flatten-blueprint-translations.php")(
+      require dirname(__DIR__) . "/languages/blueprints/en.php",
+    );
+    $keys = [];
+    foreach (glob(dirname(__DIR__) . "/blueprints/fields/*.yml") as $file) {
+      $blueprint = Yaml::read($file);
+      array_walk_recursive($blueprint, function (mixed $value, string|int $key) use (&$keys): void {
+        if ($key === "*") {
+          $keys[] = $value;
+        }
+      });
+    }
+
+    self::assertNotEmpty($keys);
+    self::assertSame([], array_values(array_diff($keys, array_keys($translations))));
   }
 
   public function testRowFieldsReplaceHostFieldsAndJoinTheFirstTab(): void

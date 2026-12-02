@@ -4,13 +4,20 @@
 
 type: select
 label:
-  "*": zeimoto-layout.fields.width
+  "*": zeimoto-layout.fields.width.label
 default: base
 options:
-  narrowest: Narrowest
-  narrower: Narrower
-  narrow: Narrow
-  base: Base
-  wide: Wide
-  wider: Wider
-  widest: Widest
+  narrowest:
+    "*": zeimoto-layout.fields.width.options.narrowest
+  narrower:
+    "*": zeimoto-layout.fields.width.options.narrower
+  narrow:
+    "*": zeimoto-layout.fields.width.options.narrow
+  base:
+    "*": zeimoto-layout.fields.width.options.base
+  wide:
+    "*": zeimoto-layout.fields.width.options.wide
+  wider:
+    "*": zeimoto-layout.fields.width.options.wider
+  widest:
+    "*": zeimoto-layout.fields.width.options.widest
