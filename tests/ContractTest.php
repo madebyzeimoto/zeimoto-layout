@@ -35,7 +35,7 @@ final class ContractTest extends PluginTestCase
   public function testDefaultsProvideLayoutsAndRowSettings(): void
   {
     $this->app();
-    $field = new ZeimotoLayoutField(name: "sections");
+    $field = new ZeimotoLayoutField(name: "layout");
     $fields = $field->settings()->fields();
 
     self::assertSame([["1/1"], ["1/2", "1/2"], ["1/3", "1/3", "1/3"]], $field->layouts());
@@ -69,10 +69,10 @@ final class ContractTest extends PluginTestCase
   public function testRowFieldsReplaceHostFieldsAndJoinTheFirstTab(): void
   {
     $this->app();
-    $fields = new ZeimotoLayoutField(name: "sections", settings: [
+    $fields = new ZeimotoLayoutField(name: "layout", settings: [
       "fields" => ["rowType" => ["type" => "text"], "separatorSize" => ["type" => "select"], "theme" => ["type" => "text"]],
     ])->settings()->fields();
-    $tabs = new ZeimotoLayoutField(name: "sections", settings: [
+    $tabs = new ZeimotoLayoutField(name: "layout", settings: [
       "tabs" => ["main" => ["fields" => ["theme" => ["type" => "text"]]], "more" => ["fields" => ["note" => ["type" => "text"]]]],
     ])->settings()->tabs();
 
@@ -86,7 +86,7 @@ final class ContractTest extends PluginTestCase
   public function testSeparatorAttrsAreStoredWithoutHostSettings(): void
   {
     $this->app();
-    $stored = json_decode(new ZeimotoLayoutField(name: "sections")->fill([
+    $stored = json_decode(new ZeimotoLayoutField(name: "layout")->fill([
       ["id" => "separator", "attrs" => ["rowtype" => "separator", "separatorsize" => "large"], "columns" => []],
     ])->toStoredValue(), true);
 
@@ -97,7 +97,7 @@ final class ContractTest extends PluginTestCase
   public function testMixedPasteKeepsSeparatorsAndFiltersUnsupportedLayouts(): void
   {
     $this->app();
-    $field = new ZeimotoLayoutField(name: "sections", props: ["layouts" => ["1/1"]]);
+    $field = new ZeimotoLayoutField(name: "layout", props: ["layouts" => ["1/1"]]);
     $rows = $field->pasteLayouts([
       ["id" => "first", "attrs" => ["anchor" => "overview"], "columns" => [["id" => "column", "width" => "1/1", "blocks" => []]]],
       ["id" => "separator", "attrs" => ["rowtype" => "separator", "separatorsize" => "large"], "columns" => []],
@@ -123,7 +123,7 @@ final class ContractTest extends PluginTestCase
       "columns" => [["id" => $id . "-column", "width" => "1/1", "blocks" => []]],
     ];
     $separator = ["id" => "separator", "attrs" => ["rowtype" => "separator", "anchor" => "overview"], "columns" => []];
-    $errors = fn(array $rows): array => new ZeimotoLayoutField(name: "sections", layouts: ["1/1"], settings: [
+    $errors = fn(array $rows): array => new ZeimotoLayoutField(name: "layout", layouts: ["1/1"], settings: [
       "fields" => ["anchor" => ["type" => "text"]],
     ])
       ->fill($rows)
@@ -145,7 +145,7 @@ final class ContractTest extends PluginTestCase
   public function testReservedAnchorsFailValidation(): void
   {
     $this->app(["zeimoto.layout.reservedAnchors" => [" swup ", "swup", "", "mds-faqs-title"]]);
-    $field = fn(array $rows = []): ZeimotoLayoutField => new ZeimotoLayoutField(name: "sections", layouts: ["1/1"], settings: [
+    $field = fn(array $rows = []): ZeimotoLayoutField => new ZeimotoLayoutField(name: "layout", layouts: ["1/1"], settings: [
       "fields" => ["anchor" => ["type" => "text"]],
     ])->fill($rows);
     $row = fn(string $id, string $anchor): array => [
@@ -169,7 +169,7 @@ final class ContractTest extends PluginTestCase
   {
     $this->app();
 
-    self::assertSame([], new ZeimotoLayoutField(name: "sections")->props()["reservedAnchors"]);
+    self::assertSame([], new ZeimotoLayoutField(name: "layout")->props()["reservedAnchors"]);
   }
 
   public function testBlueprintTextUsesTranslationKeys(): void
