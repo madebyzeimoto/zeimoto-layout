@@ -66,7 +66,9 @@ validation, in the same way as a repeated one.
 ## Development
 
 Requires PHP 8.5 and Kirby 6. The plugin has no separate asset build; its root
-Panel entry is ready to load. From the kit root:
+Panel entry is ready to load. Develop in the plugin's own clone, linked into the
+kit with `npm run plugins:link`, and set `ZEIMOTO_KIT_DIR` to the kit root for the
+formatter launcher. From the kit root:
 
 ```sh
 node tools/check-style.mjs --plugin site/plugins/zeimoto-layout
