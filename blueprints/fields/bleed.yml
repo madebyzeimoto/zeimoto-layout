@@ -1,8 +1,0 @@
-# ==========================================================
-# Plugins :: zeimoto :: Layout :: Blueprints :: Fields :: Bleed
-# ==========================================================
-
-type: toggle
-label:
-  "*": zeimoto-layout.fields.bleed
-default: false

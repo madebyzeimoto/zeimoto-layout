@@ -7,10 +7,6 @@ fields:
     extends: fields/zeimoto-layout/width
     width: 1/2
 
-  bleed:
-    extends: fields/zeimoto-layout/bleed
-    width: 1/2
-
   anchor:
     extends: fields/zeimoto-layout/anchor
     width: 1/2

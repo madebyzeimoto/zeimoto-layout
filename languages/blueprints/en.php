@@ -22,7 +22,6 @@ return [
     "fields" => [
       "anchor" => "Anchor",
       "anchor-help" => "A lowercase ID used for linking directly to this row.",
-      "bleed" => "Bleed",
       "width" => [
         "label" => "Width",
         "options" => [
@@ -33,6 +32,7 @@ return [
           "wide" => "Wide",
           "wider" => "Wider",
           "widest" => "Widest",
+          "bleed" => "Bleed",
         ],
       ],
     ],

@@ -21,3 +21,5 @@ options:
     "*": zeimoto-layout.fields.width.options.wider
   widest:
     "*": zeimoto-layout.fields.width.options.widest
+  bleed:
+    "*": zeimoto-layout.fields.width.options.bleed
