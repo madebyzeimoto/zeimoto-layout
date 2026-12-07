@@ -22,6 +22,8 @@ return [
     "fields" => [
       "anchor" => "Anchor",
       "anchor-help" => "A lowercase ID used for linking directly to this row.",
+      "bleed" => "Bleed",
+      "bleed-help" => "Extends the row to the full width of the page.",
       "width" => [
         "label" => "Width",
         "options" => [
@@ -32,7 +34,6 @@ return [
           "wide" => "Wide",
           "wider" => "Wider",
           "widest" => "Widest",
-          "bleed" => "Bleed",
         ],
       ],
     ],

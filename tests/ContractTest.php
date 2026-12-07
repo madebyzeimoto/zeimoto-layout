@@ -39,13 +39,15 @@ final class ContractTest extends PluginTestCase
     $fields = $field->settings()->fields();
 
     self::assertSame([["1/1"], ["1/2", "1/2"], ["1/3", "1/3", "1/3"]], $field->layouts());
-    self::assertSame(["width", "anchor", "rowtype", "separatorsize"], array_keys($fields));
+    self::assertSame(["width", "bleed", "anchor", "rowtype", "separatorsize"], array_keys($fields));
     self::assertSame("select", $fields["width"]["type"]);
     self::assertSame(["*" => "zeimoto-layout.fields.width.label"], $fields["width"]["label"]);
     self::assertSame(
-      ["narrowest", "narrower", "narrow", "base", "wide", "wider", "widest", "bleed"],
+      ["narrowest", "narrower", "narrow", "base", "wide", "wider", "widest"],
       array_keys($fields["width"]["options"]),
     );
+    self::assertSame("toggle", $fields["bleed"]["type"]);
+    self::assertSame(["width" => "widest"], $fields["bleed"]["when"]);
     self::assertSame("^[a-z][a-z0-9-]*$", $fields["anchor"]["pattern"]);
     self::assertSame(["smallest", "smaller", "small", "base", "large", "larger", "largest"], $field->props()["separatorSizes"]);
   }

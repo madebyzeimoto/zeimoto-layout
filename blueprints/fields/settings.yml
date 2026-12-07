@@ -7,6 +7,13 @@ fields:
     extends: fields/zeimoto-layout/width
     width: 1/2
 
+  # Bleed extends a widest row only, so it appears only beside that width.
+  bleed:
+    extends: fields/zeimoto-layout/bleed
+    width: 1/2
+    when:
+      width: widest
+
   anchor:
     extends: fields/zeimoto-layout/anchor
     width: 1/2

@@ -18,9 +18,11 @@ The field ships with defaults for everything else:
 
 - `layouts`: `1/1`, `1/2, 1/2` and `1/3, 1/3, 1/3`.
 - `settings`: the `fields/zeimoto-layout/settings` blueprint, which offers
-  `width` and `anchor` from the plugin's `fields/zeimoto-layout/*` field
-  blueprints. `width` runs from `narrowest` to `widest`, then `bleed`, which
-  asks the host to extend the row to the full width of its page box.
+  `width`, `bleed` and `anchor` from the plugin's `fields/zeimoto-layout/*`
+  field blueprints. `width` runs from `narrowest` to `widest`. The `bleed`
+  toggle appears only when `width` is `widest`, and asks the host to extend
+  the row to the full width of its page box. A hidden toggle keeps its saved
+  value, so a host applies bleed only when `width` is `widest`.
 
 A blueprint may set its own `layouts` or `settings`; either replaces the
 default rather than adding to it. To change the default settings for the
